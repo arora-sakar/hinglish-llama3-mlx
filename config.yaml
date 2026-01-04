@@ -1,0 +1,45 @@
+# The path to the local model directory or Hugging Face repo.
+model: "mlx-community/Meta-Llama-3-8B-Instruct-4bit"
+
+# The path to the data directory. It must contain train.jsonl, valid.jsonl and test.jsonl
+data: "./data"
+
+# The path to the adapter weights directory.
+adapter_path: "adapters"
+
+# The seed to use for randomization
+seed: 0
+
+# The number of layers to fine-tune
+num_layers: 16
+
+# The batch size
+batch_size: 4
+
+# The number of iterations to train for
+iters: 600
+
+# The number of validation batches to run
+val_batches: 25
+
+# The learning rate
+learning_rate: 1e-5
+
+# The number of steps between reporting the loss
+steps_per_report: 10
+
+# The number of steps between validations
+steps_per_eval: 200
+
+# Save the adapter every N steps
+save_every: 100
+
+# Max sequence length
+max_seq_length: 2048
+
+# Low Rank Adaptation (LoRA) parameters:
+lora_parameters:
+  rank: 16
+  alpha: 16
+  dropout: 0.0
+  scale: 10.0
